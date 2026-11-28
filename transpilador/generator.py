@@ -10,6 +10,7 @@ from .ast_nodes import (
     Binaria,
     Unaria,
     Condicional,
+    Repeticao
 )
 
 CABECALHO = "from runtime.servicos import *"
@@ -74,6 +75,15 @@ def gerar_comando(comando, nivel: int = 0) -> str:
 
         return "\n".join(linhas)
 
+    if isinstance(comando, Repeticao):
+        quantidade = gerar_expr(comando.quantidade)
+        linhas = [f"{indentacao}for _ in range({quantidade}):"]
+
+        for interno in comando.comandos:
+            linhas.append(gerar_comando(interno, nivel + 1))
+
+        return "\n".join(linhas)
+
     raise TypeError(f"Comando desconhecido: {comando!r}")
 
 def gerar_programa(programa: Programa) -> str:
@@ -110,6 +120,16 @@ if __name__ == "__main__":
     SE x > 0 ENTAO
         IMPRIMIR "Positivo"
     FIM
+
+    VAR i = 0
+    IMPRIMIR "Loop:"
+    REPITA 5 VEZES
+        SE i >= 3 ENTAO
+            IMPRIMIR i
+        FIM
+        VAR i = i + 1
+    FIM
+
 
     IMPRIMIR "Finalizado"
     FIM

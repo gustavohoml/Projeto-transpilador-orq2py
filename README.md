@@ -10,7 +10,7 @@
 | Nome | Git User |
 | --- | --- |
 | Gustavo Martins | gustavohoml |
-| David Pinheiro | XXX |
+| David Pinheiro | DavidPin-Git |
 
 ## Sobre o projeto
 

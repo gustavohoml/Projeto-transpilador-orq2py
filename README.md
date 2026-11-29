@@ -1,6 +1,6 @@
 # OrqLang — Transpilador para Python
 
-**INF1022 — Analisadores Léxicos e Sintáticos | PUC-Rio | 2026.2**
+**INF1022 — Analisadores Léxicos e Sintáticos | PUC-Rio**
 
 **Professor:** Vitor Pinheiro de Almeida  
 **Modalidade:** dupla

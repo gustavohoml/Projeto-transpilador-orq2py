@@ -1,0 +1,17 @@
+INICIO
+
+VAR n = 3
+VAR contador = 0
+
+REPITA n VEZES
+    VAR n = n + 1
+
+    REPITA 2 VEZES
+        VAR contador = contador + 1
+    FIM
+FIM
+
+IMPRIMIR contador
+IMPRIMIR n
+
+FIM

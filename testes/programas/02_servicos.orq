@@ -1,0 +1,13 @@
+INICIO
+
+VAR quantidade = 3
+
+SERVICO buscar_preco(10) -> preco
+SERVICO calcular_total(preco, quantidade) -> total
+SERVICO aplicar_desconto(total, 10) -> final
+
+IMPRIMIR preco
+IMPRIMIR total
+IMPRIMIR final
+
+FIM

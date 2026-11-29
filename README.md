@@ -131,10 +131,6 @@ python gerado/01_basico.py
 - Geração de Python válido, preservando o comportamento dos programas OrqLang.
 - Rejeição de programas com erros léxicos ou sintáticos, informando linha e token quando possível.
 
-### Extensão opcional: operadores lógicos
-
-Está prevista a possibilidade de adicionar `E`, `OU` e `NAO`, traduzidos para `and`, `or` e `not` em Python. Caso seja implementada, a precedência adotada será documentada.
-
 ### Bônus opcional: paralelismo
 
 O enunciado prevê até **10 pontos percentuais adicionais** pela implementação correta de `PARALELO ... FIM`, respeitando a nota máxima da disciplina. Nesse bloco, deverão existir pelo menos duas chamadas `SERVICO` com variáveis de saída distintas. A execução concorrente poderá utilizar `runtime/orqlang_runtime.py`, fornecido pelo professor.

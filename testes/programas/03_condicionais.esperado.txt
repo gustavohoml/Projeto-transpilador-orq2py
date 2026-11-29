@@ -1,0 +1,3 @@
+Maior de idade
+Aprovado
+Nota menor que 10

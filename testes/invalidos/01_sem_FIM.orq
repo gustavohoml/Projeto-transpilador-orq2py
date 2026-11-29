@@ -1,0 +1,4 @@
+# rodar python -m transpilador.main testes/invalidos/01_sem_FIM.orq gerado/invalido.py
+# 1: sem FIM
+INICIO
+IMPRIMIR 1

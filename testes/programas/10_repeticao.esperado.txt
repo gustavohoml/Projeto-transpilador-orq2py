@@ -1,0 +1,6 @@
+LOG: Execucao
+1
+LOG: Execucao
+2
+LOG: Execucao
+3

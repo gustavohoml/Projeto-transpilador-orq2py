@@ -1,0 +1,13 @@
+INICIO
+
+VAR x = 10
+
+PARALELO
+    SERVICO calcular_total(x + 5, 2 * 3) -> total
+    SERVICO aplicar_desconto(x * 10, 20) -> desconto
+FIM
+
+IMPRIMIR total
+IMPRIMIR desconto
+
+FIM

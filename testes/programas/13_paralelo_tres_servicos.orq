@@ -1,0 +1,13 @@
+INICIO
+
+PARALELO
+    SERVICO buscar_preco(10) -> preco
+    SERVICO verificar_estoque(10) -> estoque
+    SERVICO buscar_usuario(1) -> nome
+FIM
+
+IMPRIMIR preco
+IMPRIMIR estoque
+IMPRIMIR nome
+
+FIM

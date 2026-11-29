@@ -1,0 +1,15 @@
+from runtime.servicos import *
+
+a = (2 + (3 * 4))
+b = ((2 + 3) * 4)
+c = ((10 - 3) - 2)
+d = ((-5) + 8)
+e = (5 / 2)
+print(a)
+print(b)
+print(c)
+print(d)
+print(e)
+print((a > b))
+print(True)
+print(False)

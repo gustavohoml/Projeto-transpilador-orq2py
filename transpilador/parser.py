@@ -13,8 +13,12 @@ from .ast_nodes import (
     Binaria,
     Unaria,
     Condicional,
-    Repeticao
+    Repeticao, 
+    Paralelo
 )
+
+class ErroSemantico(Exception):
+    pass
 
 # GRAMÁTICA BÁSICA
 
@@ -158,6 +162,45 @@ def p_expr_unaria(p):
 def p_expr_parenteses(p):
     'expr : ABRE_PARENTESES expr FECHA_PARENTESES'
     p[0] = p[2]
+
+# PARALELISMO
+
+def p_comando_paralelo(p):
+    'comando : PARALELO chamadas FIM'
+
+    destinos = set()
+
+    for chamada in p[2]:
+        nome = chamada.destino.nome
+
+        if nome in destinos:
+            raise ErroSemantico(
+                f"Variável de saída '{nome}' repetida "
+                f"no bloco PARALELO, linha {p.lineno(1)}."
+            )
+
+        destinos.add(nome)
+
+    p[0] = Paralelo(chamadas=p[2])
+
+
+def p_chamadas_duas(p):
+    'chamadas : chamada chamada'
+    p[0] = [p[1], p[2]]
+
+
+def p_chamadas_lista(p):
+    'chamadas : chamadas chamada'
+    p[0] = p[1] + [p[2]]
+
+
+def p_chamada(p):
+    '''chamada : SERVICO ID ABRE_PARENTESES argumentos_opcionais FECHA_PARENTESES SETA ID'''
+    p[0] = Servico(
+        nome=p[2],
+        argumentos=p[4],
+        destino=Identificador(p[7])
+    )
 
 # TRATAMENTO DE ERROS
 
@@ -401,7 +444,7 @@ if __name__ == "__main__":
             "30. Operador sem operando a esquerda",
             "INICIO IMPRIMIR * 2 FIM",
             False
-        ),
+        ), 
         (
             "31. Parentese nao fechado",
             "INICIO IMPRIMIR (2 + 3 FIM",
@@ -555,6 +598,173 @@ if __name__ == "__main__":
             "49. REPITA com bloco vazio",
             "INICIO REPITA 3 VEZES FIM FIM",
             False
+        ), 
+
+        # PARALELISMO
+
+        (
+            "50. PARALELO com dois servicos",
+            '''
+            INICIO
+            PARALELO
+                SERVICO buscar_preco(10) -> preco
+                SERVICO verificar_estoque(10) -> estoque
+            FIM
+            FIM
+            ''',
+            True
+        ),
+        (
+            "51. PARALELO com tres servicos",
+            '''
+            INICIO
+            PARALELO
+                SERVICO buscar_preco(10) -> preco
+                SERVICO verificar_estoque(10) -> estoque
+                SERVICO buscar_usuario(1) -> nome
+            FIM
+            FIM
+            ''',
+            True
+        ),
+        (
+            "52. PARALELO com apenas um servico",
+            '''
+            INICIO
+            PARALELO
+                SERVICO buscar_preco(10) -> preco
+            FIM
+            FIM
+            ''',
+            False
+        ),
+        (
+            "53. PARALELO vazio",
+            "INICIO PARALELO FIM FIM",
+            False
+        ),
+        (
+            "54. PARALELO com servico sem retorno",
+            '''
+            INICIO
+            PARALELO
+                SERVICO buscar_preco(10)
+                SERVICO verificar_estoque(10) -> estoque
+            FIM
+            FIM
+            ''',
+            False
+        ),
+        (
+            "55. PARALELO sem fechamento",
+            '''
+            INICIO
+            PARALELO
+                SERVICO buscar_preco(10) -> preco
+                SERVICO verificar_estoque(10) -> estoque
+            FIM
+            ''',
+            False
+        ),
+        (
+            "56. PARALELO com destinos repetidos",
+            '''
+            INICIO
+            PARALELO
+                SERVICO buscar_preco(10) -> resultado
+                SERVICO verificar_estoque(10) -> resultado
+            FIM
+            FIM
+            ''',
+            False
+        ),
+        (
+            "57. PARALELO com VAR",
+            '''
+            INICIO
+            PARALELO
+                SERVICO buscar_preco(10) -> preco
+                VAR x = 10
+                SERVICO verificar_estoque(10) -> estoque
+            FIM
+            FIM
+            ''',
+            False
+        ),
+        (
+            "58. PARALELO com IMPRIMIR",
+            '''
+            INICIO
+            PARALELO
+                SERVICO buscar_preco(10) -> preco
+                IMPRIMIR preco
+                SERVICO verificar_estoque(10) -> estoque
+            FIM
+            FIM
+            ''',
+            False
+        ),
+        (
+            "59. PARALELO com SE",
+            '''
+            INICIO
+            PARALELO
+                SERVICO buscar_preco(10) -> preco
+                SE x > 0 ENTAO
+                    IMPRIMIR x
+                FIM
+                SERVICO verificar_estoque(10) -> estoque
+            FIM
+            FIM
+            ''',
+            False
+        ),
+        (
+            "60. PARALELO com REPITA",
+            '''
+            INICIO
+            PARALELO
+                SERVICO buscar_preco(10) -> preco
+                REPITA 2 VEZES
+                    IMPRIMIR 1
+                FIM
+                SERVICO verificar_estoque(10) -> estoque
+            FIM
+            FIM
+            ''',
+            False
+        ),
+        (
+            "61. PARALELO aninhado",
+            '''
+            INICIO
+            PARALELO
+                SERVICO buscar_preco(10) -> preco
+                PARALELO
+                    SERVICO buscar_usuario(1) -> nome
+                    SERVICO verificar_estoque(10) -> estoque
+                FIM
+            FIM
+            FIM
+            ''',
+            False
+        ),
+        (
+            "62. Blocos PARALELO distintos reutilizando destinos",
+            '''
+            INICIO
+            PARALELO
+                SERVICO buscar_preco(10) -> preco
+                SERVICO verificar_estoque(10) -> estoque
+            FIM
+
+            PARALELO
+                SERVICO buscar_preco(20) -> preco
+                SERVICO verificar_estoque(20) -> estoque
+            FIM
+            FIM
+            ''',
+            True
         )
     ]
 
@@ -579,7 +789,7 @@ if __name__ == "__main__":
                     print(f"ARVORE ESPERADA: {arvore_esperada[0]}")
                     passou = False
 
-        except SyntaxError as erro:
+        except (SyntaxError, ErroSemantico) as erro:
             print(f"ERRO: {erro}")
             passou = not deve_aceitar
 

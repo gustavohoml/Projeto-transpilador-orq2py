@@ -37,16 +37,13 @@ reservadas = {
     'SERVICO': 'SERVICO',
     'IMPRIMIR': 'IMPRIMIR',
     'PARALELO': 'PARALELO', 
-    'E': 'E', 
-    'OU': 'OU',
     'SE': 'SE',
     'SENAO': 'SENAO',
     'ENTAO': 'ENTAO',
     'REPITA': 'REPITA',
     'VEZES': 'VEZES',
     'VERDADEIRO': 'VERDADEIRO',
-    'FALSO': 'FALSO',
-    'NAO': 'NAO'
+    'FALSO': 'FALSO'
 }
 
 tokens = [
@@ -97,7 +94,7 @@ if __name__ == "__main__":
             INICIO FIM VAR SERVICO IMPRIMIR
             SE SENAO ENTAO REPITA VEZES
             VERDADEIRO FALSO
-            PARALELO E OU NAO
+            PARALELO
         ''',
 
         "2. Identificadores": '''

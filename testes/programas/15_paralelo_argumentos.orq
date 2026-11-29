@@ -1,0 +1,14 @@
+INICIO
+
+VAR a = 10
+VAR b = 20
+
+PARALELO
+    SERVICO calcular_total(b, 2) -> a
+    SERVICO calcular_total(a, 3) -> b
+FIM
+
+IMPRIMIR a
+IMPRIMIR b
+
+FIM

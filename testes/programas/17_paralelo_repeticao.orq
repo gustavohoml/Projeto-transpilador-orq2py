@@ -1,0 +1,16 @@
+INICIO
+
+VAR x = 1
+
+REPITA 3 VEZES
+    PARALELO
+        SERVICO calcular_total(x, 10) -> a
+        SERVICO calcular_total(x, 20) -> b
+    FIM
+
+    IMPRIMIR a + b
+
+    VAR x = x + 1
+FIM
+
+FIM

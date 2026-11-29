@@ -1,0 +1,9 @@
+INICIO
+
+VAR x = 10
+
+SE x > 5
+    IMPRIMIR x
+FIM
+
+FIM

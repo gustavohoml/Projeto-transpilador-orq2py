@@ -1,0 +1,22 @@
+INICIO
+
+VAR idade = 20
+VAR nota = 8
+
+SE idade >= 18 ENTAO
+    IMPRIMIR "Maior de idade"
+
+    SE nota >= 7 ENTAO
+        IMPRIMIR "Aprovado"
+    SENAO
+        IMPRIMIR "Reprovado"
+    FIM
+SENAO
+    IMPRIMIR "Menor de idade"
+FIM
+
+SE nota < 10 ENTAO
+    IMPRIMIR "Nota menor que 10"
+FIM
+
+FIM

@@ -1,0 +1,17 @@
+INICIO
+
+VAR x = 10
+
+SE x > 5 ENTAO
+    PARALELO
+        SERVICO buscar_preco(10) -> preco
+        SERVICO verificar_estoque(10) -> estoque
+    FIM
+
+    IMPRIMIR preco
+    IMPRIMIR estoque
+SENAO
+    IMPRIMIR "Condicao falsa"
+FIM
+
+FIM

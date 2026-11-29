@@ -1,0 +1,7 @@
+# rodar python -m transpilador.main testes/invalidos/02_sem_ENTAO.orq gerado/invalido.py
+# 2: sem ENTAO
+INICIO
+SE 1
+IMPRIMIR 2
+FIM
+FIM

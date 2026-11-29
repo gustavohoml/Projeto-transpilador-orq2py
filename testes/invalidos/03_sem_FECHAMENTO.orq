@@ -1,0 +1,5 @@
+# rodar python -m transpilador.main testes/invalidos/03_sem_FECHAMENTO.orq gerado/invalido.py
+# 3: chamada sem fechamento
+INICIO
+SERVICO buscar_usuario(1 -> nome
+FIM

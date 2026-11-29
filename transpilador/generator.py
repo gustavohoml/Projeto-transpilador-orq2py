@@ -10,10 +10,14 @@ from .ast_nodes import (
     Binaria,
     Unaria,
     Condicional,
-    Repeticao
+    Repeticao, 
+    Paralelo
 )
 
-CABECALHO = "from runtime.servicos import *"
+CABECALHO = (
+    "from runtime.servicos import *\n"
+    "from runtime.orqlang_runtime import executar_paralelo"
+)
 
 def gerar_expr(expr, nivel: int = 0) -> str:
     indentacao = "    " * nivel
@@ -47,6 +51,39 @@ def gerar_chamada(servico: Servico) -> str:
     if servico.destino is not None:
         return f"{servico.destino.nome} = {chamada}"
     return chamada
+
+def gerar_paralelo(comando: Paralelo, nivel: int = 0) -> str:
+    indentacao = "    " * nivel
+
+    destinos = ", ".join(
+        chamada.destino.nome
+        for chamada in comando.chamadas
+    )
+
+    linhas = [
+        f"{indentacao}{destinos} = executar_paralelo(["
+    ]
+
+    for chamada in comando.chamadas:
+        nome = chamada.nome
+        destino = chamada.destino.nome
+
+        argumentos = [
+            gerar_expr(arg)
+            for arg in chamada.argumentos
+        ]
+
+        argumentos = ", ".join(argumentos)
+
+        linhas.append(
+            f"{indentacao}    ({destino!r}, "
+            f"lambda args=({argumentos}{',' if argumentos else ''}): "
+            f"{nome}(*args)),"
+        )
+
+    linhas.append(f"{indentacao}]).values()")
+
+    return "\n".join(linhas)
 
 def gerar_comando(comando, nivel: int = 0) -> str:
     indentacao = "    " * nivel
@@ -83,6 +120,9 @@ def gerar_comando(comando, nivel: int = 0) -> str:
             linhas.append(gerar_comando(interno, nivel + 1))
 
         return "\n".join(linhas)
+
+    if isinstance(comando, Paralelo):
+        return gerar_paralelo(comando, nivel)
 
     raise TypeError(f"Comando desconhecido: {comando!r}")
 

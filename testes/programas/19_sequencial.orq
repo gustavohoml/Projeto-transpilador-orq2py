@@ -1,0 +1,10 @@
+INICIO
+
+SERVICO consultar_sistema_a(10) -> a
+SERVICO consultar_sistema_b(10) -> b
+
+SERVICO combinar_resultados(a, b) -> resultado
+
+IMPRIMIR resultado
+
+FIM

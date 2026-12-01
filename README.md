@@ -8,7 +8,7 @@
 
 ## Integrantes
 
-| Nome | Matrícula | GitHub |
+| Nome | GitHub |
 | --- | --- | --- |
 | Gustavo Martins | [gustavohoml](https://github.com/gustavohoml) |
 | David Pinheiro | [DavidPin-Git](https://github.com/DavidPin-Git) |

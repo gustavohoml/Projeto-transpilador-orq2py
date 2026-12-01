@@ -1,3 +1,4 @@
+
 # OrqLang — Transpilador para Python
 
 **INF1022 — Analisadores Léxicos e Sintáticos | PUC-Rio**
@@ -7,181 +8,436 @@
 
 ## Integrantes
 
-| Nome | Git User |
-| --- | --- |
-| Gustavo Martins | gustavohoml |
-| David Pinheiro | DavidPin-Git |
+| Nome | Matrícula | GitHub |
+| --- | --- | --- |
+| Gustavo Martins | 2320437 | [gustavohoml](https://github.com/gustavohoml) |
+| David Pinheiro | XXXXXXX | [DavidPin-Git](https://github.com/DavidPin-Git) |
 
 ## Sobre o projeto
 
-Este repositório reúne o desenvolvimento de um **transpilador da linguagem OrqLang para Python**, como trabalho final da disciplina INF1022.
+Este projeto foi desenvolvido como trabalho final da disciplina INF1022 e consiste em um **transpilador da linguagem OrqLang para Python**.
 
-OrqLang é uma linguagem de domínio específico (DSL) para orquestração de tarefas e serviços. O transpilador deve ler um arquivo `.orq`, realizar **análise léxica e sintática** e produzir um arquivo `.py` executável, utilizando as funções de serviço fornecidas pelo professor.
+OrqLang é uma linguagem de domínio específico (DSL) voltada à orquestração de tarefas e serviços. O transpilador recebe um arquivo `.orq`, realiza a análise léxica e sintática, constrói uma árvore sintática abstrata (AST) e gera um arquivo `.py` executável.
+
+O código Python gerado utiliza as funções de serviço e o runtime auxiliar fornecidos pelo professor.
 
 ```text
-programa.orq → analisador léxico → analisador sintático → gerador → programa.py
-                                                                  ↓
-                                                         runtime.servicos
+Arquivo .orq
+     |
+     v
+Analisador léxico (Lexer)
+     |
+     v
+Analisador sintático (Parser)
+     |
+     v
+Árvore sintática abstrata (AST)
+     |
+     v
+Gerador de código Python
+     |
+     v
+Arquivo .py
+     |
+     v
+Runtime de serviços
 ```
 
-O foco do trabalho é a implementação do analisador e da tradução. **Os serviços Python já são fornecidos** no `orqlang-kit`.
+## Tecnologias utilizadas
 
-## Tecnologias e ambiente
+- Python 3.10 ou superior;
+- PLY (Python Lex-Yacc);
+- Git e GitHub para versionamento;
+- GitHub Codespaces como ambiente de desenvolvimento;
+- Live Share para desenvolvimento colaborativo;
+- Trello para organização e acompanhamento das tarefas.
 
-- **Python 3** para implementar o transpilador e executar o código gerado.
-- **PLY (Python Lex-Yacc)** como ferramenta planejada para o lexer e o parser.
-- **Git e GitHub** para versionamento.
-- **GitHub Codespaces e Live Share** para desenvolvimento colaborativo.
-
-Não é obrigatório criar um ambiente virtual ao trabalhar no mesmo Codespace. Se cada integrante criar seu próprio Codespace, deverá instalar as dependências nesse ambiente.
-
-## Estrutura prevista
-
-A estrutura abaixo é a **organização planejada** para o repositório. Ela poderá ser ajustada durante o desenvolvimento.
+## Estrutura do projeto
 
 ```text
 .
 ├── enunciado/
-├── exemplos/                    # exemplos fornecidos pelo professor
-├── gerado/                      # arquivos Python gerados (quando aplicável)
-├── orqlang-kit/                 # arquivos restantes da pasta disponibilizada pelo professor
+│   └── INF1022_Trabalho_Final_OrqLang_2026_2.pdf
+├── exemplos/
+├── gerado/
+├── orqlang-kit/
+│   ├── docs/
+│   └── enunciado.md
 ├── runtime/
 │   ├── __init__.py
 │   ├── servicos.py
-│   └── orqlang_runtime.py       # auxiliar para o bônus
-├── testes/                      # testes e saídas esperadas do kit
+│   └── orqlang_runtime.py
+├── testes/
+│   ├── invalidos/
+│   ├── programas/
+│   ├── test_servicos.py
+│   └── testes_invalidos.py
 ├── transpilador/
 │   ├── __init__.py
 │   ├── lexer.py
 │   ├── parser.py
 │   ├── ast_nodes.py
 │   ├── generator.py
-│   └── main.py                     
+│   └── main.py
 ├── .gitignore
 ├── README.md
 └── requirements.txt
 ```
 
-O kit original também inclui `docs/servicos.md`, com documentação dos serviços. Os arquivos fornecidos pelo professor devem ser preservados.
+### Principais arquivos
+
+| Arquivo | Responsabilidade |
+| --- | --- |
+| `lexer.py` | Reconhecimento dos tokens e tratamento de erros léxicos. |
+| `parser.py` | Análise sintática, construção da AST e tratamento de erros. |
+| `ast_nodes.py` | Definição dos nós da árvore sintática abstrata. |
+| `generator.py` | Tradução da AST para código Python. |
+| `main.py` | Interface de linha de comando e gerenciamento dos arquivos de entrada e saída. |
+| `servicos.py` | Biblioteca de serviços fornecida pelo professor. |
+| `orqlang_runtime.py` | Runtime auxiliar para execução paralela. |
 
 ## Instalação
 
-Abra o repositório no GitHub Codespaces (ou em um ambiente com Python 3 instalado) e execute, **na raiz do projeto**:
+### Pré-requisitos
+
+- Python 3.10 ou superior;
+- Gerenciador de pacotes pip;
+- Git, caso o projeto seja obtido por clonagem do repositório.
+
+O projeto também pode ser executado diretamente no GitHub Codespaces.
+
+### 1. Obter o projeto
+
+Clone o repositório:
 
 ```bash
-python --version
+git clone <URL_DO_REPOSITORIO>
+cd Projeto-transpilador-orq2py
+```
+
+Caso esteja utilizando o arquivo ZIP, basta extraí-lo e abrir um terminal na raiz da pasta extraída.
+
+### 2. Instalar as dependências
+
+Na raiz do projeto, execute:
+
+```bash
 python -m pip install -r requirements.txt
 ```
 
-O arquivo `requirements.txt` deverá conter, no mínimo:
+O arquivo `requirements.txt` contém a dependência PLY, utilizada na implementação do lexer e do parser.
 
-```text
-ply
-```
-
-Para verificar a instalação:
+### 3. Verificar a instalação
 
 ```bash
-python -c "import ply; print('PLY funcionando!')"
+python --version
+python -c "import ply; print('PLY instalado com sucesso!')"
 ```
 
-### Verificar o kit de serviços
+## Execução
 
-O kit inclui testes próprios da biblioteca de serviços. Execute:
+Todos os comandos abaixo devem ser executados na raiz do projeto.
+
+### 1. Transpilar um programa OrqLang
+
+A interface de linha de comando recebe dois argumentos: o arquivo OrqLang de entrada e o arquivo Python de saída.
 
 ```bash
-python -m unittest discover -s testes -p "test_*.py"
+python -m transpilador.main <entrada.orq> <saida.py>
 ```
 
-Esse comando **testa os serviços fornecidos**, não a implementação do transpilador.
-
-## Como usar o transpilador
-
-> **Em desenvolvimento:** a interface de linha de comando ainda será implementada. Os comandos abaixo descrevem a interface que pretendemos adotar; poderão ser atualizados conforme o projeto evoluir.
-
-A proposta é receber um arquivo OrqLang e gerar o Python correspondente:
+Por exemplo:
 
 ```bash
 python -m transpilador.main exemplos/01_basico.orq gerado/01_basico.py
 ```
 
-Para executar o Python gerado no terminal Linux do Codespaces, a partir da raiz do repositório:
+Em caso de sucesso, será exibida a mensagem:
+
+```text
+Arquivo gerado: gerado/01_basico.py
+```
+
+### 2. Executar o código Python gerado
+
+No Linux, macOS ou GitHub Codespaces:
 
 ```bash
 PYTHONPATH=. python gerado/01_basico.py
 ```
 
-O `PYTHONPATH=.` permite localizar o pacote `runtime` durante a execução. No PowerShell, a configuração equivalente é:
+No Windows PowerShell:
 
 ```powershell
 $env:PYTHONPATH="."
 python gerado/01_basico.py
 ```
 
-## Funcionalidades previstas
+No Prompt de Comando do Windows (CMD):
 
-### Requisitos obrigatórios
+```cmd
+set PYTHONPATH=.
+python gerado/01_basico.py
+```
 
-- Reconhecimento de palavras reservadas, identificadores, números inteiros e decimais, strings, booleanos e comentários iniciados por `#`.
-- Comandos `VAR`, `SERVICO` (com ou sem retorno) e `IMPRIMIR`.
-- Expressões aritméticas (`+`, `-`, `*`, `/`), comparações (`==`, `!=`, `<`, `<=`, `>`, `>=`), parênteses e menos unário, respeitando a precedência e a associatividade especificadas.
-- Condicionais `SE ... ENTAO ... [SENAO ...] FIM`, inclusive aninhados.
-- Repetições `REPITA ... VEZES ... FIM`, com avaliação única da expressão de contagem e quantidade inteira não negativa.
-- Reatribuição de variáveis com `VAR`.
-- Geração de Python válido, preservando o comportamento dos programas OrqLang.
-- Rejeição de programas com erros léxicos ou sintáticos, informando linha e token quando possível.
+A configuração do `PYTHONPATH` permite que o Python encontre o pacote `runtime` durante a execução dos arquivos gerados.
 
-### Bônus opcional: paralelismo
+A saída esperada para o exemplo básico é:
 
-O enunciado prevê até **10 pontos percentuais adicionais** pela implementação correta de `PARALELO ... FIM`, respeitando a nota máxima da disciplina. Nesse bloco, deverão existir pelo menos duas chamadas `SERVICO` com variáveis de saída distintas. A execução concorrente poderá utilizar `runtime/orqlang_runtime.py`, fornecido pelo professor.
+```text
+Ana
+```
 
-Essas extensões são opcionais e **não devem ser consideradas implementadas até serem concluídas e testadas**.
+### 3. Executar um exemplo com paralelismo
 
-## Exemplo de programa OrqLang
+```bash
+python -m transpilador.main exemplos/06_paralelo_bonus.orq gerado/06_paralelo_bonus.py
+PYTHONPATH=. python gerado/06_paralelo_bonus.py
+```
+
+Saída esperada:
+
+```text
+300
+```
+
+## Funcionalidades implementadas
+
+### Análise léxica
+
+- Reconhecimento de palavras reservadas;
+- Identificadores;
+- Números inteiros e decimais;
+- Strings entre aspas duplas;
+- Booleanos `VERDADEIRO` e `FALSO`;
+- Operadores aritméticos e de comparação;
+- Comentários iniciados por `#`;
+- Identificação de caracteres ilegais e controle de linhas.
+
+### Análise sintática e geração de código
+
+- Estrutura de programa delimitada por `INICIO` e `FIM`;
+- Atribuição e reatribuição de variáveis com `VAR`;
+- Impressão de valores e expressões com `IMPRIMIR`;
+- Chamadas de serviços com ou sem argumentos e retorno;
+- Expressões aritméticas e relacionais;
+- Precedência e associatividade dos operadores;
+- Menos unário e expressões entre parênteses;
+- Condicionais `SE`, `ENTAO` e `SENAO`;
+- Repetições `REPITA` e `VEZES`;
+- Aninhamento de estruturas de controle;
+- Geração de código Python com indentação;
+- Tratamento de erros léxicos, sintáticos e de destinos duplicados em blocos paralelos.
+
+### Bônus — Paralelismo
+
+O projeto implementa a extensão opcional `PARALELO`, prevista no enunciado como bônus de até 10 pontos percentuais.
+
+Os blocos paralelos possuem as seguintes características:
+
+- Pelo menos duas chamadas de serviço;
+- Todas as chamadas possuem variável de saída;
+- As variáveis de saída de um mesmo bloco devem ser distintas;
+- Apenas comandos `SERVICO` são permitidos diretamente dentro do bloco;
+- Os argumentos são avaliados antes do início da execução paralela;
+- A execução do programa continua após a conclusão de todas as chamadas.
+
+A concorrência utiliza a função `executar_paralelo()`, disponibilizada no arquivo `runtime/orqlang_runtime.py`.
+
+## Precedência dos operadores
+
+Da menor para a maior precedência:
+
+| Ordem | Operadores | Associatividade |
+| --- | --- | --- |
+| 1 | `==`, `!=`, `<`, `<=`, `>`, `>=` | Não associativos |
+| 2 | `+`, `-` | Esquerda |
+| 3 | `*`, `/` | Esquerda |
+| 4 | `-` unário | Direita |
+| 5 | Valores, identificadores e parênteses | — |
+
+Comparações encadeadas, como `1 < x < 10`, não são permitidas.
+
+## Exemplo de tradução
+
+### Código OrqLang
 
 ```text
 INICIO
-    VAR usuario = 1
-    VAR quantidade = 2
-    SERVICO buscar_usuario(usuario) -> nome
-    SERVICO buscar_preco(10) -> preco
-    SERVICO calcular_total(preco, quantidade) -> total
-    SE total >= 150 ENTAO
-        SERVICO aplicar_desconto(total, 10) -> final
-        IMPRIMIR final
+    VAR x = 10
+
+    SE x > 5 ENTAO
+        IMPRIMIR "Maior que 5"
     SENAO
-        IMPRIMIR total
+        IMPRIMIR "Menor ou igual a 5"
+    FIM
+
+    REPITA 3 VEZES
+        IMPRIMIR x
     FIM
 FIM
 ```
 
-Esse exemplo consta do enunciado do trabalho. A saída esperada indicada pelo professor é `180.0`.
+### Código Python gerado
+
+```python
+from runtime.servicos import *
+from runtime.orqlang_runtime import executar_paralelo
+
+x = 10
+
+if (x > 5):
+    print('Maior que 5')
+else:
+    print('Menor ou igual a 5')
+
+for _ in range(3):
+    print(x)
+```
+
+### Saída
+
+```text
+Maior que 5
+10
+10
+10
+```
 
 ## Testes e validação
 
-A validação do transpilador deverá contemplar:
+O projeto possui testes individuais dos componentes e programas completos para validar o funcionamento do transpilador.
 
-1. Transpilação dos programas válidos presentes em `exemplos/` (exceto o exemplo de paralelismo, caso o bônus não seja implementado).
-2. Execução dos arquivos `.py` gerados e comparação com as saídas em `testes/*.esperado.txt`.
-3. Testes de precedência, condicionais, repetições e aninhamentos.
-4. Rejeição de programas inválidos, como ausência de `FIM` ou `ENTAO`, parênteses não fechados, caracteres ilegais e operadores sem operandos.
-5. Criação de **pelo menos cinco programas `.orq` próprios**, incluindo ao menos um inválido, com registro das saídas esperadas ou resultados.
+### Testar o lexer
 
-Os resultados dos testes serão documentados à medida que a implementação avançar.
+```bash
+python -m transpilador.lexer
+```
+
+São apresentados os tokens reconhecidos, seus valores e as respectivas linhas, além de um caso de erro léxico.
+
+### Testar o parser
+
+```bash
+python -m transpilador.parser
+```
+
+Resultado obtido:
+
+```text
+RESULTADO FINAL: 62/62 testes aprovados
+```
+
+Os testes incluem comandos básicos, expressões, precedência, associatividade, condicionais, repetições, paralelismo e programas inválidos.
+
+### Testar o gerador
+
+```bash
+python -m transpilador.generator
+```
+
+Esse comando realiza a tradução de um programa de exemplo e executa o Python produzido.
+
+### Testar a rejeição de programas inválidos
+
+```bash
+python testes/testes_invalidos.py
+```
+
+Resultado obtido:
+
+```text
+RESULTADO: 7/7
+```
+
+Os testes verificam se o transpilador retorna um código de erro, apresenta uma mensagem de diagnóstico e não cria um arquivo Python para uma entrada inválida.
+
+### Testar a biblioteca de serviços
+
+```bash
+python -m unittest discover -s testes -p "test_*.py"
+```
+
+Resultado obtido:
+
+```text
+Ran 4 tests
+OK
+```
+
+### Testar programas completos
+
+A pasta `testes/programas/` contém 19 programas OrqLang, incluindo 17 válidos e dois inválidos, acompanhados dos respectivos arquivos `.esperado.txt`.
+
+Exemplo de execução:
+
+```bash
+python -m transpilador.main testes/programas/01_expressoes.orq gerado/01_expressoes.py
+
+PYTHONPATH=. python gerado/01_expressoes.py
+```
+
+No Linux ou Codespaces, a saída pode ser comparada automaticamente com o resultado esperado:
+
+```bash
+PYTHONPATH=. python gerado/01_expressoes.py | diff - testes/programas/01_expressoes.esperado.txt
+```
+
+Caso não existam diferenças, o comando `diff` não apresentará nenhuma mensagem.
+
+### Resumo dos resultados
+
+| Categoria | Resultado |
+| --- | --- |
+| Testes do parser | 62/62 aprovados |
+| Rejeição de programas inválidos | 7/7 aprovados |
+| Biblioteca de serviços | 4/4 aprovados |
+| Programas completos | 19/19 resultados correspondentes |
+
+## Tratamento de erros
+
+Quando um erro léxico, sintático ou de destinos duplicados em um bloco paralelo é identificado, a análise é interrompida e o transpilador não gera um novo arquivo Python.
+
+Exemplo de entrada inválida:
+
+```text
+INICIO
+VAR x = 10
+IMPRIMIR x
+```
+
+Mensagem esperada:
+
+```text
+ERRO: Fim inesperado do programa.
+```
+
+Sempre que possível, as mensagens indicam o token ou caractere associado ao erro e sua respectiva linha.
+
+## Limitações
+
+- Os operadores lógicos opcionais `E`, `OU` e `NAO` não foram implementados.
+- Não há tabela de símbolos ou verificação estática de tipos.
+- Não é realizada validação prévia da existência dos serviços ou da quantidade e dos tipos de seus argumentos.
+- Não há recuperação de erros: a análise é interrompida ao identificar o primeiro erro.
+- Strings não possuem tratamento específico para aspas escapadas.
+- A tradução de repetições utiliza `range()`, sem validação explícita de contagens negativas.
+- Identificadores são traduzidos diretamente para Python, sem tratamento de colisões com nomes reservados ou auxiliares.
+- Dependências entre resultados de chamadas de um mesmo bloco paralelo não são verificadas estaticamente.
 
 ## Organização do desenvolvimento
 
-As atividades são acompanhadas em um quadro do Trello, com tarefas numeradas, pré-requisitos e acompanhamento de status. O desenvolvimento é realizado em dupla, utilizando GitHub Codespaces, Live Share e commits no repositório.
+O desenvolvimento foi realizado em dupla, utilizando Git e GitHub para versionamento e integração das alterações.
 
-## Entrega
+O GitHub Codespaces foi utilizado como ambiente de programação, juntamente com o Live Share para colaboração simultânea. As atividades foram organizadas no Trello, com tarefas numeradas, pré-requisitos e acompanhamento do progresso.
 
-Conforme o enunciado, a entrega final será um único arquivo ZIP contendo:
+## Documentação
 
-- Código-fonte do lexer, parser e gerador;
-- Instruções de instalação e execução;
-- Pelo menos cinco programas de teste `.orq`, incluindo um inválido;
-- Saídas esperadas e/ou resultados dos testes;
-- Relatório curto com gramática final, decisões de tradução, testes e limitações;
-- Nomes e matrículas dos dois integrantes.
+- Enunciado do trabalho: `enunciado/`
+- Documentação dos serviços: `orqlang-kit/docs/servicos.md`
+- Programas de exemplo: `exemplos/`
+- Programas de teste e resultados esperados: `testes/`
 
-**Estado atual:** projeto em desenvolvimento. 
+---
+
+Projeto desenvolvido para a disciplina INF1022 — Analisadores Léxicos e Sintáticos, PUC-Rio.

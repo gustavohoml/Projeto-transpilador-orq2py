@@ -10,8 +10,8 @@
 
 | Nome | Matrícula | GitHub |
 | --- | --- | --- |
-| Gustavo Martins | 2320437 | [gustavohoml](https://github.com/gustavohoml) |
-| David Pinheiro | XXXXXXX | [DavidPin-Git](https://github.com/DavidPin-Git) |
+| Gustavo Martins | [gustavohoml](https://github.com/gustavohoml) |
+| David Pinheiro | [DavidPin-Git](https://github.com/DavidPin-Git) |
 
 ## Sobre o projeto
 
